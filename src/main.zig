@@ -1,6 +1,5 @@
 const std = @import("std");
 const engine = @import("engine.zig");
-const zlua = @import("zlua");
 const cmd_parser = @import("cmd_parser.zig");
 
 pub const GlobalState = struct {

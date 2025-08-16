@@ -4,23 +4,17 @@ pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
 
-    const exe_mod = b.createModule(.{
+    const lua_dep = b.dependency("luaz", .{});
+
+    const exe = b.addExecutable(.{
+        .name = "ZPT",
         .root_source_file = b.path("src/main.zig"),
         .target = target,
         .optimize = optimize,
     });
 
-    const exe = b.addExecutable(.{
-        .name = "ZPT",
-        .root_module = exe_mod,
-    });
-
-    const lua_dep = b.dependency("zlua", .{
-        .target = target,
-        .optimize = optimize,
-    });
     // adds the zlua module and lua artifact
-    exe.root_module.addImport("zlua", lua_dep.module("zlua"));
+    exe.root_module.addImport("luaz", lua_dep.module("luaz"));
 
     //exe.linkLibC();
     b.installArtifact(exe);

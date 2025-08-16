@@ -36,9 +36,9 @@
     // Once all dependencies are fetched, `zig build` no longer requires
     // internet connectivity.
     .dependencies = .{
-        .zlua = .{
-            .url = "git+https://github.com/natecraddock/ziglua#6889b2d90ee6ae96810a9f04ec7c62d9aa91d088",
-            .hash = "zlua-0.1.0-hGRpCxctBQDEQgDArJ0Kc4RDIsD-Hw3pw9pPPw_kGmmY",
+        .luaz = .{
+            .url = "git+https://github.com/tayloralbrecht/zluau.git#899ac6f5edbda68789fc54928dad412e9be314ec",
+            .hash = "luaz-0.3.0-w-BJfE6CBQAUN0hDbFGnNaWZd5h_lf80SbLqSFhrBGIz",
         },
     },
     .paths = .{

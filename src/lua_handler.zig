@@ -1,9 +1,8 @@
 const std = @import("std");
-const zlua = @import("zlua");
+const luaz = @import("luaz");
 const main = @import("main.zig");
 
-const Lua = zlua.Lua;
-const LuaState = zlua.LuaState;
+const Lua = luaz.Lua;
 
 var current_lua: ?*Lua = null;
 
